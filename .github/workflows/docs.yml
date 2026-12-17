@@ -4,12 +4,25 @@ on:
     branches:
       - master
       - main
+  # Pull requests only build the site, to check it; pushes to main deploy it.
+  pull_request:
 permissions:
   contents: read
   pages: write
   id-token: write
 jobs:
+  check:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v5
+        with:
+          python-version: 3.x
+      - run: pip install zensical
+      - run: zensical build --clean
   deploy:
+    if: github.event_name == 'push'
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
