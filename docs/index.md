@@ -24,5 +24,5 @@ The demos are for exploration and education, not medical advice.
 ## More from PFun
 
 - [pfun.one](https://pfun.one): project updates, the blog and more examples.
-- [PFun Portal](https://portal.pfun.app): one sign-in for every PFun app.
+- [PFun portal](https://portal.pfun.app): one sign-in for every PFun app.
 - [Source on GitHub](https://github.com/pfun-health).
